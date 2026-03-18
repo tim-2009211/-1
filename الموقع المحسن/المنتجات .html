@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>المنتجات - لوفينغ هومز</title>
+<link rel="icon" href="الصور/لوفينغ هومز.png" type="image/png">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+
+:root {
+    --primary-color: #ff6b3d;
+    --secondary-color: #2c3e50;
+    --accent-color: #27ae60;
+    --light-bg: #ecf0f1;
+    --dark-bg: #34495e;
+    --text-light: #f7f7f7;
+    --text-dark: #2c3e50;
+    --shadow: rgba(0,0,0,0.1);
+}
+
+body{
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+margin:0;
+background: var(--light-bg);
+direction:rtl;
+transition: all 0.3s ease;
+color: var(--text-dark);
+}
+
+body.en{
+direction:ltr;
+}
+
+body.dark-mode{
+background: var(--secondary-color);
+color: var(--text-light);
+}
+
+nav{
+    background: white;
+    padding: 15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    box-shadow: 0 4px 20px var(--shadow);
+    z-index:1000;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+[dir="ltr"] nav{
+    flex-direction: row-reverse;
+}
+
+body.dark-mode nav{
+    background: var(--dark-bg);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+nav .logo{
+    font-size:24px;
+    font-weight:bold;
+    color: var(--primary-color);
+    text-decoration:none;
+    transition: color 0.3s ease;
+}
+
+nav .logo:hover{
+    color: var(--accent-color);
+}
+
+nav .logo img{
+    max-width: 150px;
+    height: auto;
+    display: block;
+}
+
+nav .menu{
+    display:flex;
+}
+
+nav .menu a{
+    margin:0 15px;
+    text-decoration:none;
+    color: var(--text-dark);
+    font-size:18px;
+    position:relative;
+    padding:8px 12px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+body.dark-mode nav .menu a{
+    color: var(--text-light);
+}
+
+nav .menu a::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:3px;
+    bottom:0;
+    left:50%;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+nav .menu a:hover,
+nav .menu a.active{
+    color: var(--primary-color);
+    background: rgba(255, 107, 61, 0.1);
+    transform: translateY(-2px);
+}
+
+nav .menu a:hover::after,
+nav .menu a.active::after{
+    width:100%;
+    left:0;
+}
+
+nav .hamburger{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+    gap:5px;
+}
+
+nav .hamburger span{
+    width:25px;
+    height:3px;
+    background: var(--text-dark);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+body.dark-mode nav .hamburger span{
+    background: var(--text-light);
+}
+
+@media(max-width:600px){
+    nav .menu{
+        display:none;
+        position:absolute;
+        top:70px;
+        left:10px;
+        background: white;
+        flex-direction:column;
+        width:200px;
+        box-shadow: 0 4px 20px var(--shadow);
+        border-radius: 10px;
+        padding: 10px;
+        z-index:1002;
+    }
+    body.dark-mode nav .menu{
+        background: var(--dark-bg);
+    }
+    nav .menu a{
+        margin:10px 0;
+        padding: 12px;
+        border-radius: 8px;
+    }
+    nav .hamburger{
+        display:flex;
+    }
+    .controls{
+        top: 160px;
+        right: 10px;
+    }
+}
+
+nav .menu.open{
+    display:flex !important;
+} 
+
+[dir="ltr"] nav .menu{
+    left:auto;
+    right:10px;
+} 
+
+.controls{
+    position:fixed;
+    top:90px;
+    right:20px;
+    display:flex;
+    flex-direction: row-reverse;
+    gap:10px;
+    z-index:1001;
+}
+
+[dir="ltr"] .controls{
+    right:20px;
+    left:auto;
+    flex-direction: row;
+}
+
+[dir="rtl"] .controls{
+    right:20px;
+    left:auto;
+}
+
+.control-btn{
+    background: rgba(255,255,255,0.9);
+    border: 2px solid var(--primary-color);
+    padding:12px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.control-btn:hover{
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 107, 61, 0.4);
+}
+
+.container{
+padding:80px 20px;
+text-align:center;
+max-width: 1000px;
+margin: auto;
+}
+
+.container h2{
+    color: var(--primary-color);
+    font-size: 32px;
+    margin-bottom: 30px;
+    position: relative;
+    animation: fadeInUp 1s ease 0.5s both;
+}
+
+.container h2::after{
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    border-radius: 2px;
+}
+
+.container p{
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    animation: fadeInUp 1s ease 0.7s both;
+}
+
+h1{
+margin-top:40px;
+color: var(--primary-color);
+animation: slideInDown 1s ease;
+}
+
+/* ترتيب المنتجات */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+gap:30px;
+padding:40px;
+max-width:1200px;
+margin:auto;
+animation: fadeInUp 1s ease 0.9s both;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 4px 12px var(--shadow);
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+
+body.dark-mode .card{
+    background: var(--dark-bg);
+    color: var(--text-light);
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow: 0 8px 25px var(--shadow);
+}
+
+.card img{
+width:100%;
+height:170px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:10px;
+transition: transform 0.3s ease;
+}
+
+.card img:hover{
+    transform: scale(1.05);
+}
+
+.zoom-btn {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+background: rgba(255,255,255,0.8);
+border: none;
+border-radius: 50%;
+width: 40px;
+height: 40px;
+font-size: 20px;
+cursor: pointer;
+opacity: 0;
+transition: opacity 0.3s;
+}
+
+.card:hover .zoom-btn {
+opacity: 1;
+}
+
+.price{
+    font-weight:bold;
+    color: var(--primary-color);
+    font-size:18px;
+    margin:10px 0;
+}
+
+footer{
+background: var(--secondary-color);
+color: var(--text-light);
+padding:30px;
+text-align:center;
+margin-top:60px;
+border-top: 5px solid var(--primary-color);
+}
+
+body.dark-mode footer{
+    background: var(--dark-bg);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@keyframes slideInDown {
+    from { transform: translateY(-100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="controls">
+    <button class="control-btn" id="zoom-in" title="تكبير">🔍+</button>
+    <button class="control-btn" id="zoom-out" title="تصغير">🔍-</button>
+    <button class="control-btn" id="dark-mode-toggle" title="الوضع الداكن">🌙</button>
+    <button class="control-btn" id="lang-toggle" title="تغيير اللغة / Change Language">EN</button>
+</div>
+
+<nav>
+    <a href="الصفحة الرئيسية .html" class="logo">
+        <img src="الصور/لوفينغ هومز.png" alt="لوفينغ هومز" width="60">
+    </a>
+    <div class="hamburger" aria-label="فتح القائمة / Open Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <div class="menu">
+        <a href="الصفحة الرئيسية .html"><span class="ar"> الرئيسية</span><span class="en" style="display:none;">Home</span></a>
+        <a href="صفحة المرافق .html"><span class="ar"> المرافق</span><span class="en" style="display:none;">Facilities</span></a>
+        <a href="الحزم.html"><span class="ar"> الحزم</span><span class="en" style="display:none;">Packages</span></a>
+        <a href="المنتجات .html"><span class="ar"> المنتجات</span><span class="en" style="display:none;">Products</span></a>
+        <a href="الحجز.html"><span class="ar"> الحجز</span><span class="en" style="display:none;">Booking</span></a>
+        <a href="من نحن .html"><span class="ar"> من نحن</span><span class="en" style="display:none;">About Us</span></a>
+        <a href="اتصل بنا.html"><span class="ar"> اتصل بنا</span><span class="en" style="display:none;">Contact Us</span></a>
+        <a href="تقييم.html"><span class="ar"> التقييم</span><span class="en" style="display:none;">Reviews</span></a>
+    </div>
+</nav>
+
+<h1><span class="ar">منتجات للكلاب</span><span class="en" style="display:none;">Dog Products</span></h1>
+<h1><span class="ar">دلع كلبك وشتريلوا من عنا</span><span class="en" style="display:none;">Pamper Your Dog and Shop with Us</span></h1>
+
+<div class="products">
+
+<div class="card">
+<img src="الصور\OIP.jpeg" alt="طعام الكلاب الجاف / Dry Dog Food">
+<button class="zoom-btn">🔍</button>
+<h3><span class="ar">طعام الكلاب الجاف</span><span class="en" style="display:none;">Dry Dog Food</span></h3>
+<p><span class="ar">طعام صحي ومتوازن للكلاب من جميع الأعمار</span><span class="en" style="display:none;">Healthy and balanced food for dogs of all ages</span></p>
+<p class="price"><span class="ar">السعر: ¥75</span><span class="en" style="display:none;">Price: ¥75</span></p>
+</div>
+
+<div class="card">
+<img src="الصور\OIP (3).webp" alt="ألعاب الحيوانات المضغوطة / Chew Toys">
+<button class="zoom-btn">🔍</button>
+<h3><span class="ar">ألعاب الحيوانات المضغوطة</span><span class="en" style="display:none;">Chew Toys</span></h3>
+<p><span class="ar">ألعاب ممتعة وآمنة للكلاب للعب والمضغ</span><span class="en" style="display:none;">Fun and safe toys for dogs to play and chew</span></p>
+<p class="price"><span class="ar">السعر: ¥35</span><span class="en" style="display:none;">Price: ¥35</span></p>
+</div>
+
+<div class="card">
+    <img src="الصور\OIP (4).webp" alt="سرير فاخر للحيوانات / Luxury Pet Bed" srcset="">
+<button class="zoom-btn">🔍</button>
+<h3><span class="ar">سرير فاخر للحيوانات</span><span class="en" style="display:none;">Luxury Pet Bed</span></h3>
+<p><span class="ar">سرير مريح مع وسادة ناعمة للنوم المريح</span><span class="en" style="display:none;">Comfortable bed with soft pillow for restful sleep</span></p>
+<p class="price"><span class="ar">السعر: ¥180</span><span class="en" style="display:none;">Price: ¥180</span></p>
+</div>
+
+<div class="card">
+<img src="الصور\download (5).webp" alt="مشط تنظيف احترافي / Professional Grooming Brush">
+<button class="zoom-btn">🔍</button>
+<h3><span class="ar">مشط تنظيف احترافي</span><span class="en" style="display:none;">Professional Grooming Brush</span></h3>
+<p><span class="ar">مشط عالي الجودة للعناية بفراء الكلب</span><span class="en" style="display:none;">High-quality brush for dog fur care</span></p>
+<p class="price"><span class="ar">السعر: ¥45</span><span class="en" style="display:none;">Price: ¥45</span></p>
+</div>
+
+<div class="card">
+<img src="الصور\OIP (5).webp" alt="طوق جلدي فاخر / Luxury Leather Collar">
+<button class="zoom-btn">🔍</button>
+<h3><span class="ar">طوق جلدي فاخر</span><span class="en" style="display:none;">Luxury Leather Collar</span></h3>
+<p><span class="ar">طوق جميل ومريح مصنوع من الجلد الطبيعي</span><span class="en" style="display:none;">Beautiful and comfortable collar made from natural leather</span></p>
+<p class="price"><span class="ar">السعر: ¥65</span><span class="en" style="display:none;">Price: ¥65</span></p>
+</div>
+
+<div class="card">
+    <img src="الصور/61pHGwgyhzL._AC_SL1447_.jpg" alt="بيت خارجي للحيوانات / Outdoor Pet House" srcset="">
+<button class="zoom-btn">🔍</button>
+<h3><span class="ar">بيت خارجي للحيوانات</span><span class="en" style="display:none;">Outdoor Pet House</span></h3>
+<p><span class="ar">بيت مقاوم للطقس مع سقف عازل للحرارة</span><span class="en" style="display:none;">Weather-resistant house with insulated roof</span></p>
+<p class="price"><span class="ar">السعر: ¥250</span><span class="en" style="display:none;">Price: ¥250</span></p>
+</div>
+
+<!-- منتجات جديدة -->
+<div class="card">
+<img src="الصور/OIP (6) كرات مطاطاية.webp" alt="كرات مطاطية متينة / Durable Rubber Balls">
+<button class="zoom-btn">🔍</button>
+<h3><span class="ar">كرات مطاطية متينة</span><span class="en" style="display:none;">Durable Rubber Balls</span></h3>
+<p><span class="ar">كرات لعب قوية وآمنة للكلاب النشيطة</span><span class="en" style="display:none;">Strong and safe play balls for active dogs</span></p>
+<p class="price"><span class="ar">السعر: ¥22</span><span class="en" style="display:none;">Price: ¥22</span></p>
+</div>
+
+<div class="card">
+<img src="الصور/OIP (6) حقيبة.webp" alt="حقيبة سفر فاخرة / Luxury Travel Bag">
+<button class="zoom-btn">🔍</button>
+<h3><span class="ar">حقيبة سفر فاخرة</span><span class="en" style="display:none;">Luxury Travel Bag</span></h3>
+<p><span class="ar">حقيبة مريحة وآمنة للسفر مع كلبك بالطائرة</span><span class="en" style="display:none;">Comfortable and safe bag for traveling with your dog by plane</span></p>
+<p class="price"><span class="ar">السعر: ¥150</span><span class="en" style="display:none;">Price: ¥150</span></p>
+</div>
+
+<div class="card">
+<img src="الصور/OIP (6) خدمة طعالم كلاب.webp" alt="خدمة توصيل الطعام الشهرية / Monthly Food Delivery Service">
+<button class="zoom-btn">🔍</button>
+<h3><span class="ar">خدمة توصيل الطعام الشهرية</span><span class="en" style="display:none;">Monthly Food Delivery Service</span></h3>
+<p><span class="ar">توصيل طعام الكلاب الطازج إلى باب المنزل شهرياً</span><span class="en" style="display:none;">Monthly delivery of fresh dog food to your doorstep</span></p>
+<p class="price"><span class="ar">السعر: ¥15 للطرد</span><span class="en" style="display:none;">Price: ¥15 per package</span></p>
+</div>
+
+<!-- منتجات إضافية وهمية -->
+<div class="card">
+<img src="الصور/OIP (1) شامبو.jpeg" alt="شامبو عضوي للكلاب / Organic Dog Shampoo">
+<button class="zoom-btn">🔍</button>
+<h3><span class="ar">شامبو عضوي للكلاب</span><span class="en" style="display:none;">Organic Dog Shampoo</span></h3>
+<p><span class="ar">شامبو طبيعي لتنظيف وتلميع فراء الكلب</span><span class="en" style="display:none;">Natural shampoo for cleaning and polishing dog fur</span></p>
+<p class="price"><span class="ar">السعر: ¥40</span><span class="en" style="display:none;">Price: ¥40</span></p>
+</div>
+
+<div class="card">
+<img src="الصور/OIP (6) الالكترونية.webp" alt="لعبة ذكية تفاعلية / Interactive Smart Toy">
+<button class="zoom-btn">🔍</button>
+<h3><span class="ar">لعبة ذكية تفاعلية</span><span class="en" style="display:none;">Interactive Smart Toy</span></h3>
+<p><span class="ar">لعبة إلكترونية تتحرك وتصدر أصوات للترفيه</span><span class="en" style="display:none;">Electronic toy that moves and makes sounds for entertainment</span></p>
+<p class="price"><span class="ar">السعر: ¥85</span><span class="en" style="display:none;">Price: ¥85</span></p>
+</div>
+
+<div class="card">
+<img src="الصور/OIP (6) قفز.webp" alt="قفازات تدريب / Training Gloves">
+<button class="zoom-btn">🔍</button>
+<h3><span class="ar">قفازات تدريب</span><span class="en" style="display:none;">Training Gloves</span></h3>
+<p><span class="ar">قفازات واقية للتدريب واللعب الآمن</span><span class="en" style="display:none;">Protective gloves for training and safe play</span></p>
+<p class="price"><span class="ar">السعر: ¥30</span><span class="en" style="display:none;">Price: ¥30</span></p>
+</div>
+
+</div>
+
+<script>
+    document.querySelector('.hamburger').addEventListener('click', function(){
+        document.querySelector('nav .menu').classList.toggle('open');
+    });
+    
+    const links = document.querySelectorAll('nav .menu a');
+    links.forEach(link => {
+        if(link.getAttribute('href') === location.pathname.split('/').pop()){
+            link.classList.add('active');
+        }
+    });
+
+    // Dark mode toggle with localStorage
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    darkModeToggle.addEventListener('click', function(){
+        document.body.classList.toggle('dark-mode');
+        const icon = this.textContent === '🌙' ? '☀️' : '🌙';
+        this.textContent = icon;
+        localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    });
+
+    // Load dark mode preference
+    if(localStorage.getItem('darkMode') === 'true'){
+        document.body.classList.add('dark-mode');
+        document.getElementById('dark-mode-toggle').textContent = '☀️';
+    }
+
+    // Language toggle
+    const langToggle = document.getElementById('lang-toggle');
+    langToggle.addEventListener('click', function(){
+        const currentDir = document.documentElement.dir;
+        if(currentDir === 'rtl'){
+            document.documentElement.dir = 'ltr';
+            document.documentElement.lang = 'en';
+            this.textContent = 'AR';
+            localStorage.setItem('lang', 'en');
+            // Show English text
+            document.querySelectorAll('.ar').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.en').forEach(el => el.style.display = 'inline');
+        } else {
+            document.documentElement.dir = 'rtl';
+            document.documentElement.lang = 'ar';
+            this.textContent = 'EN';
+            localStorage.setItem('lang', 'ar');
+            // Show Arabic text
+            document.querySelectorAll('.ar').forEach(el => el.style.display = 'inline');
+            document.querySelectorAll('.en').forEach(el => el.style.display = 'none');
+        }
+    });
+
+    // Load language preference
+    const savedLang = localStorage.getItem('lang');
+    if(savedLang === 'en'){
+        document.documentElement.dir = 'ltr';
+        document.documentElement.lang = 'en';
+        document.getElementById('lang-toggle').textContent = 'AR';
+        document.querySelectorAll('.ar').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.en').forEach(el => el.style.display = 'inline');
+    }
+
+    // Zoom functionality with localStorage
+    const zoomInBtn = document.getElementById('zoom-in');
+    const zoomOutBtn = document.getElementById('zoom-out');
+    
+    zoomInBtn.addEventListener('click', function(){
+        let currentZoom = parseFloat(localStorage.getItem('zoomLevel')) || 1;
+        currentZoom += 0.1;
+        document.body.style.zoom = currentZoom;
+        localStorage.setItem('zoomLevel', currentZoom);
+    });
+    
+    zoomOutBtn.addEventListener('click', function(){
+        let currentZoom = parseFloat(localStorage.getItem('zoomLevel')) || 1;
+        currentZoom -= 0.1;
+        if(currentZoom < 0.5) currentZoom = 0.5;
+        document.body.style.zoom = currentZoom;
+        localStorage.setItem('zoomLevel', currentZoom);
+    });
+
+    // Load zoom level on page load
+    window.addEventListener('load', function(){
+        let savedZoom = parseFloat(localStorage.getItem('zoomLevel')) || 1;
+        document.body.style.zoom = savedZoom;
+    });
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('nav .menu a').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if(href.startsWith('#') || href.includes('.html#')){
+                e.preventDefault();
+                const targetId = href.split('#')[1];
+                const target = document.getElementById(targetId) || document.querySelector(href);
+                if(target){
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe elements for animation
+    document.querySelectorAll('h1, .products, .card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.8s ease';
+        observer.observe(el);
+    });
+
+    // Modal for image zoom
+    const zoomBtns = document.querySelectorAll('.zoom-btn');
+    const modal = document.getElementById('zoom-modal');
+    const modalImg = document.getElementById('zoomed-img');
+    const closeBtn = document.querySelector('.close');
+
+    zoomBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const img = this.previousElementSibling;
+            modalImg.src = img.src;
+            modal.style.display = 'block';
+        });
+    });
+
+    closeBtn.addEventListener('click', function() {
+        modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', function(event) {
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    });
+
+    // Smooth scrolling for navigation
+
+</script>
+
+<footer>
+<span class="ar">جميع الحقوق محفوظة - لوفينغ هومز © 2026</span><span class="en" style="display:none;">All Rights Reserved - Loving Homes © 2026</span>
+</footer>
+
+<div id="zoom-modal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="zoomed-img">
+</div>
+
+</body>
+</html>

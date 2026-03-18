@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>اتصل بنا - لوفينغ هومز</title>
+<link rel="icon" href="الصور/لوفينغ هومز.png" type="image/png">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+
+:root {
+    --primary-color: #ff6b3d;
+    --secondary-color: #2c3e50;
+    --accent-color: #27ae60;
+    --light-bg: #ecf0f1;
+    --dark-bg: #34495e;
+    --text-light: #f7f7f7;
+    --text-dark: #2c3e50;
+    --shadow: rgba(0,0,0,0.1);
+}
+
+body{
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+direction:rtl;
+margin:0;
+background: var(--light-bg);
+transition: all 0.3s ease;
+color: var(--text-dark);
+}
+
+body.dark-mode{
+background: var(--secondary-color);
+color: var(--text-light);
+}
+
+nav{
+    background: white;
+    padding: 15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    box-shadow: 0 4px 20px var(--shadow);
+    z-index:1000;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+[dir="ltr"] nav{
+    flex-direction: row-reverse;
+}
+
+body.dark-mode nav{
+    background: var(--dark-bg);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+nav .logo{
+    font-size:24px;
+    font-weight:bold;
+    color: var(--primary-color);
+    text-decoration:none;
+    transition: color 0.3s ease;
+}
+
+nav .logo:hover{
+    color: var(--accent-color);
+}
+
+nav .logo img{
+    max-width: 150px;
+    height: auto;
+    display: block;
+}
+
+nav .menu{
+    display:flex;
+}
+
+nav .menu a{
+    margin:0 15px;
+    text-decoration:none;
+    color: var(--text-dark);
+    font-size:18px;
+    position:relative;
+    padding:8px 12px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+body.dark-mode nav .menu a{
+    color: var(--text-light);
+}
+
+nav .menu a::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:3px;
+    bottom:0;
+    left:50%;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+nav .menu a:hover,
+nav .menu a.active{
+    color: var(--primary-color);
+    background: rgba(255, 107, 61, 0.1);
+    transform: translateY(-2px);
+}
+
+nav .menu a:hover::after,
+nav .menu a.active::after{
+    width:100%;
+    left:0;
+}
+
+nav .hamburger{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+    gap:5px;
+}
+
+nav .hamburger span{
+    width:25px;
+    height:3px;
+    background: var(--text-dark);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+body.dark-mode nav .hamburger span{
+    background: var(--text-light);
+}
+
+@media(max-width:600px){
+    nav .menu{
+        display:none;
+        position:absolute;
+        top:70px;
+        left:10px;
+        background: white;
+        flex-direction:column;
+        width:200px;
+        box-shadow: 0 4px 20px var(--shadow);
+        border-radius: 10px;
+        padding: 10px;
+        z-index:1002;
+    }
+    body.dark-mode nav .menu{
+        background: var(--dark-bg);
+    }
+    nav .menu a{
+        margin:10px 0;
+        padding: 12px;
+        border-radius: 8px;
+    }
+    nav .hamburger{
+        display:flex;
+    }
+    .controls{
+        top: 160px;
+        right: 10px;
+    }
+}
+
+[dir="ltr"] nav .menu{
+    left:auto;
+    right:10px;
+}
+
+nav .menu.open{
+    display:flex !important;
+} 
+
+.controls{
+    position:fixed;
+    top:90px;
+    right:20px;
+    display:flex;
+    flex-direction: row-reverse;
+    gap:10px;
+    z-index:1001;
+}
+
+[dir="ltr"] .controls{
+    right:20px;
+    left:auto;
+    flex-direction: row;
+}
+
+[dir="rtl"] .controls{
+    right:20px;
+    left:auto;
+}
+
+.control-btn{
+    background: rgba(255,255,255,0.9);
+    border: 2px solid var(--primary-color);
+    padding:12px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.control-btn:hover{
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 107, 61, 0.4);
+}
+
+.container{
+width:400px;
+margin:auto;
+margin-top:100px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 2px 10px var(--shadow);
+transition: all 0.3s ease;
+animation: fadeInUp 1s ease 0.5s both;
+}
+
+body.dark-mode .container{
+    background: var(--dark-bg);
+    color: var(--text-light);
+}
+
+.container:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--shadow);
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+border: 1px solid #ddd;
+border-radius: 5px;
+transition: border-color 0.3s ease;
+}
+
+input:focus, textarea:focus{
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+button{
+margin-top:20px;
+padding:10px;
+background: var(--primary-color);
+border:none;
+color: var(--text-light);
+width:100%;
+border-radius: 5px;
+cursor: pointer;
+transition: all 0.3s ease;
+box-shadow: 0 4px 15px rgba(255, 107, 61, 0.4);
+}
+
+button:hover{
+    background: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+}
+
+footer{
+background: var(--secondary-color);
+color: var(--text-light);
+padding:30px;
+text-align:center;
+margin-top:60px;
+border-top: 5px solid var(--primary-color);
+}
+
+body.dark-mode footer{
+    background: var(--dark-bg);
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="الصفحة الرئيسية .html" class="logo">
+        <img src="الصور/لوفينغ هومز.png" alt="لوفينغ هومز" width="60">
+    </a>
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <div class="menu">
+        <a href="الصفحة الرئيسية .html"> الرئيسية</a>
+        <a href="من نحن .html"> من نحن</a>
+        <a href="صفحة المرافق .html"> المرافق</a>
+        <a href="الحزم.html"> الحزم</a>
+        <a href="المنتجات .html"> المنتجات</a>
+        <a href="الحجز.html"> الحجز</a>
+        <a href="اتصل بنا.html"> اتصل بنا</a>
+        <a href="تقييم.html"> التقييم</a>
+    </div>
+</nav> 
+
+<div class="controls">
+    <button class="control-btn" id="zoom-in" title="تكبير">🔍+</button>
+    <button class="control-btn" id="zoom-out" title="تصغير">🔍-</button>
+    <button class="control-btn" id="dark-mode-toggle" title="الوضع الداكن">🌙</button>
+    <button class="control-btn" id="lang-toggle" title="تغيير اللغة">EN</button>
+</div>
+
+<div class="container">
+
+<h2><span class="ar">اتصل بنا</span><span class="en" style="display:none;">Contact Us</span></h2>
+
+<input type="text" placeholder="الاسم">
+
+<input type="email" placeholder="البريد الالكتروني">
+
+<textarea placeholder="رسالتك"></textarea>
+
+<button>إرسال</button>
+
+</div>
+
+<script>
+    document.querySelector('.hamburger').addEventListener('click', function(){
+        document.querySelector('nav .menu').classList.toggle('open');
+    });
+    
+    const links = document.querySelectorAll('nav .menu a');
+    links.forEach(link => {
+        if(link.getAttribute('href') === location.pathname.split('/').pop()){
+            link.classList.add('active');
+        }
+    });
+
+    // Dark mode toggle with localStorage
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    darkModeToggle.addEventListener('click', function(){
+        document.body.classList.toggle('dark-mode');
+        const icon = this.textContent === '🌙' ? '☀️' : '🌙';
+        this.textContent = icon;
+        localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    });
+
+    // Load dark mode preference
+    if(localStorage.getItem('darkMode') === 'true'){
+        document.body.classList.add('dark-mode');
+        document.getElementById('dark-mode-toggle').textContent = '☀️';
+    }
+
+    // Language toggle
+    const langToggle = document.getElementById('lang-toggle');
+    langToggle.addEventListener('click', function(){
+        const currentDir = document.documentElement.dir;
+        if(currentDir === 'rtl'){
+            document.documentElement.dir = 'ltr';
+            document.documentElement.lang = 'en';
+            this.textContent = 'AR';
+            localStorage.setItem('lang', 'en');
+            // Show English text
+            document.querySelectorAll('.ar').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.en').forEach(el => el.style.display = 'inline');
+        } else {
+            document.documentElement.dir = 'rtl';
+            document.documentElement.lang = 'ar';
+            this.textContent = 'EN';
+            localStorage.setItem('lang', 'ar');
+            // Show Arabic text
+            document.querySelectorAll('.ar').forEach(el => el.style.display = 'inline');
+            document.querySelectorAll('.en').forEach(el => el.style.display = 'none');
+        }
+    });
+
+    // Load language preference
+    const savedLang = localStorage.getItem('lang');
+    if(savedLang === 'en'){
+        document.documentElement.dir = 'ltr';
+        document.documentElement.lang = 'en';
+        document.getElementById('lang-toggle').textContent = 'AR';
+        document.querySelectorAll('.ar').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.en').forEach(el => el.style.display = 'inline');
+    }
+
+    // Zoom functionality with localStorage
+    let fontSize = 16;
+    const zoomInBtn = document.getElementById('zoom-in');
+    const zoomOutBtn = document.getElementById('zoom-out');
+    
+    zoomInBtn.addEventListener('click', function(){
+        if(fontSize < 24){
+            fontSize += 2;
+            document.body.style.fontSize = fontSize + 'px';
+            localStorage.setItem('fontSize', fontSize);
+        }
+    });
+    
+    zoomOutBtn.addEventListener('click', function(){
+        if(fontSize > 12){
+            fontSize -= 2;
+            document.body.style.fontSize = fontSize + 'px';
+            localStorage.setItem('fontSize', fontSize);
+        }
+    });
+
+    // Load font size preference
+    const savedFontSize = localStorage.getItem('fontSize');
+    if(savedFontSize){
+        fontSize = parseInt(savedFontSize);
+        document.body.style.fontSize = fontSize + 'px';
+    }
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('nav .menu a').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if(href.startsWith('#') || href.includes('.html#')){
+                e.preventDefault();
+                const targetId = href.split('#')[1];
+                const target = document.getElementById(targetId) || document.querySelector(href);
+                if(target){
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe elements for animation
+    document.querySelectorAll('.container').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.8s ease';
+        observer.observe(el);
+    });
+
+    // Form submission
+    document.querySelector('button').addEventListener('click', function(){
+        alert('شكراً لتواصلك معنا! سنرد عليك قريباً.');
+    });
+
+    // Add loading animation
+    window.addEventListener('load', function(){
+        document.body.style.opacity = '1';
+    });
+</script>
+
+<footer>
+جميع الحقوق محفوظة - لوفينغ هومز © 2026
+</footer>
+
+</body>
+</html>

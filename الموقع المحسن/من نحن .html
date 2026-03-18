@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>من نحن - لوفينغ هومز</title>
+<link rel="icon" href="الصور/لوفينغ هومز.png" type="image/png">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+:root {
+    --primary-color: #ff6b3d;
+    --secondary-color: #2c3e50;
+    --accent-color: #27ae60;
+    --light-bg: #f7f7f7;
+    --dark-bg: #2b3a4b;
+    --text-light: #f7f7f7;
+    --text-dark: #2c3e50;
+    --shadow: rgba(0,0,0,0.15);
+}
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin:0;
+    background: var(--light-bg);
+    direction:rtl;
+    transition: all 0.3s ease;
+    color: var(--text-dark);
+}
+
+body.en{
+direction:ltr;
+}
+
+body.dark-mode{
+    background: var(--secondary-color);
+    color: var(--text-light);
+}
+
+nav{
+    background: white;
+    padding: 15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    box-shadow: 0 4px 20px var(--shadow);
+    z-index:1000;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+[dir="ltr"] nav{
+    flex-direction: row-reverse;
+}
+
+body.dark-mode nav{
+    background: var(--dark-bg);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+nav .logo img{
+    display:block;
+    max-width: 150px;
+    height: auto;
+}
+
+nav .menu{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+nav .menu a{
+    margin:0 8px;
+    text-decoration:none;
+    color: var(--text-dark);
+    font-size:18px;
+    position:relative;
+    padding:5px 0;
+    transition:color 0.3s;
+}
+
+body.dark-mode nav .menu a{
+    color: var(--text-light);
+}
+
+nav .menu a::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:2px;
+    bottom:-2px;
+    left:0;
+    background: var(--primary-color);
+    transition:width 0.3s;
+}
+
+nav .menu a:hover,
+nav .menu a.active{
+    color: var(--primary-color);
+}
+
+body.dark-mode nav .menu a:hover,
+body.dark-mode nav .menu a.active{
+    color: var(--accent-color);
+}
+
+nav .menu a:hover::after,
+nav .menu a.active::after{
+    width:100%;
+}
+
+nav .hamburger{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+    gap:5px;
+}
+
+nav .hamburger span{
+    width:25px;
+    height:3px;
+    background: var(--text-dark);
+    transition:background 0.3s;
+    border-radius:2px;
+}
+
+body.dark-mode nav .hamburger span{
+    background: var(--text-light);
+}
+
+@media(max-width:600px){
+    nav .menu{
+        display:none;
+        position:absolute;
+        top:70px;
+        left:10px;
+        background: white;
+        flex-direction:column;
+        width:220px;
+        box-shadow: 0 4px 20px var(--shadow);
+        border-radius: 10px;
+        padding: 12px;
+        z-index:1002;
+    }
+    body.dark-mode nav .menu{
+        background: var(--dark-bg);
+    }
+    nav .menu a{
+        margin:10px 0;
+        padding: 10px;
+        border-radius: 8px;
+    }
+    nav .hamburger{
+        display:flex;
+    }
+    .controls{
+        top: 160px;
+        right: 10px;
+    }
+}
+
+nav .menu.open{
+    display:flex !important;
+} 
+
+[dir="ltr"] nav .menu{
+    left:auto;
+    right:10px;
+}
+
+.controls{
+    position:fixed;
+    top:90px;
+    right:20px;
+    display:flex;
+    flex-direction: row-reverse;
+    gap:10px;
+    z-index:1001;
+}
+
+[dir="ltr"] .controls{
+    right:20px;
+    left:auto;
+    flex-direction: row;
+}
+
+[dir="rtl"] .controls{
+    right:20px;
+    left:auto;
+}
+
+.control-btn{
+    background: rgba(255,255,255,0.9);
+    border: 2px solid var(--primary-color);
+    padding:10px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.control-btn:hover{
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 107, 61, 0.4);
+}
+
+.container{
+    padding:80px 20px;
+    max-width: 1000px;
+    margin:auto;
+    text-align:right;
+}
+
+.container h1{
+    color: var(--primary-color);
+    font-size: 36px;
+    margin-bottom: 20px;
+    animation: slideInDown 1s ease;
+}
+
+.container p{
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.container img{
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+@keyframes slideInDown {
+    from { transform: translateY(-40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="controls">
+    <button class="control-btn" id="zoom-in" title="تكبير">🔍+</button>
+    <button class="control-btn" id="zoom-out" title="تصغير">🔍-</button>
+    <button class="control-btn" id="dark-mode-toggle" title="الوضع الداكن">🌙</button>
+    <button class="control-btn" id="lang-toggle" title="تغيير اللغة">EN</button>
+</div>
+
+<nav>
+    <a href="الصفحة الرئيسية .html" class="logo">
+        <img src="الصور/لوفينغ هومز.png" alt="لوفينغ هومز" width="60">
+    </a>
+    <div class="hamburger" aria-label="فتح القائمة">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <div class="menu">
+        <a href="الصفحة الرئيسية .html"><span class="ar"> الصفحة الرئيسية</span><span class="en" style="display:none;">Home</span></a>
+        <a href="من نحن .html"><span class="ar"> من نحن</span><span class="en" style="display:none;">About Us</span></a>
+        <a href="صفحة المرافق .html"><span class="ar"> المرافق</span><span class="en" style="display:none;">Facilities</span></a>
+        <a href="الحزم.html"><span class="ar"> الحزم</span><span class="en" style="display:none;">Packages</span></a>
+        <a href="المنتجات .html"><span class="ar"> المنتجات</span><span class="en" style="display:none;">Products</span></a>
+        <a href="الحجز.html"><span class="ar"> الحجز</span><span class="en" style="display:none;">Booking</span></a>
+        <a href="اتصل بنا.html"><span class="ar"> اتصل بنا</span><span class="en" style="display:none;">Contact Us</span></a>
+        <a href="تقييم.html"><span class="ar"> التقييم</span><span class="en" style="display:none;">Reviews</span></a>
+    </div>
+</nav>
+
+<div class="container">
+
+<h1><span class="ar">من نحن</span><span class="en" style="display:none;">About Us</span></h1>
+
+<p><span class="ar">لوفينغ هومز هو فندق للكلاب يقع في هونج كونج ويقدم أفضل خدمات الرعاية للحيوانات الأليفة.</span><span class="en" style="display:none;">Loving Homes is a dog hotel located in Hong Kong and provides the best pet care services.</span></p>
+
+<p><span class="ar">هدفنا هو توفير بيئة آمنة ومريحة للكلاب أثناء غياب أصحابها.</span><span class="en" style="display:none;">Our goal is to provide a safe and comfortable environment for dogs during their owners' absence.</span></p>
+
+<img src="الصور/download.jpeg" alt="فريق لوفينغ هومز">
+
+</div>
+
+<script>
+    document.querySelector('.hamburger').addEventListener('click', function(){
+        document.querySelector('nav .menu').classList.toggle('open');
+    });
+
+    const links = document.querySelectorAll('nav .menu a');
+    links.forEach(link => {
+        if(link.getAttribute('href') === location.pathname.split('/').pop()){
+            link.classList.add('active');
+        }
+    });
+
+    // Dark mode toggle with localStorage
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    darkModeToggle.addEventListener('click', function(){
+        document.body.classList.toggle('dark-mode');
+        const icon = this.textContent === '🌙' ? '☀️' : '🌙';
+        this.textContent = icon;
+        localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    });
+
+    // Load dark mode preference
+    if(localStorage.getItem('darkMode') === 'true'){
+        document.body.classList.add('dark-mode');
+        document.getElementById('dark-mode-toggle').textContent = '☀️';
+    }
+
+    // Language toggle
+    const langToggle = document.getElementById('lang-toggle');
+    langToggle.addEventListener('click', function(){
+        const currentDir = document.documentElement.dir;
+        if(currentDir === 'rtl'){
+            document.documentElement.dir = 'ltr';
+            document.documentElement.lang = 'en';
+            this.textContent = 'AR';
+            localStorage.setItem('lang', 'en');
+            // Show English text
+            document.querySelectorAll('.ar').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.en').forEach(el => el.style.display = 'inline');
+        } else {
+            document.documentElement.dir = 'rtl';
+            document.documentElement.lang = 'ar';
+            this.textContent = 'EN';
+            localStorage.setItem('lang', 'ar');
+            // Show Arabic text
+            document.querySelectorAll('.ar').forEach(el => el.style.display = 'inline');
+            document.querySelectorAll('.en').forEach(el => el.style.display = 'none');
+        }
+    });
+
+    // Load language preference
+    const savedLang = localStorage.getItem('lang');
+    if(savedLang === 'en'){
+        document.documentElement.dir = 'ltr';
+        document.documentElement.lang = 'en';
+        document.getElementById('lang-toggle').textContent = 'AR';
+        document.querySelectorAll('.ar').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.en').forEach(el => el.style.display = 'inline');
+    }
+
+    // Zoom functionality with localStorage
+    const zoomInBtn = document.getElementById('zoom-in');
+    const zoomOutBtn = document.getElementById('zoom-out');
+    
+    zoomInBtn.addEventListener('click', function(){
+        let currentZoom = parseFloat(localStorage.getItem('zoomLevel')) || 1;
+        currentZoom += 0.1;
+        document.body.style.zoom = currentZoom;
+        localStorage.setItem('zoomLevel', currentZoom);
+    });
+    
+    zoomOutBtn.addEventListener('click', function(){
+        let currentZoom = parseFloat(localStorage.getItem('zoomLevel')) || 1;
+        currentZoom -= 0.1;
+        if(currentZoom < 0.5) currentZoom = 0.5;
+        document.body.style.zoom = currentZoom;
+        localStorage.setItem('zoomLevel', currentZoom);
+    });
+
+    // Load zoom level on page load
+    window.addEventListener('load', function(){
+        let savedZoom = parseFloat(localStorage.getItem('zoomLevel')) || 1;
+        document.body.style.zoom = savedZoom;
+    });
+</script>
+</body>
+</html>

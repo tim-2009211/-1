@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>المرافق - لوفينغ هومز</title>
+<link rel="icon" href="الصور/لوفينغ هومز.png" type="image/png">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+
+:root {
+    --primary-color: #ff6b3d;
+    --secondary-color: #2c3e50;
+    --accent-color: #27ae60;
+    --light-bg: #ecf0f1;
+    --dark-bg: #34495e;
+    --text-light: #f7f7f7;
+    --text-dark: #2c3e50;
+    --shadow: rgba(0,0,0,0.1);
+}
+
+body{
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+margin:0;
+background: var(--light-bg);
+direction:rtl;
+transition: all 0.3s ease;
+color: var(--text-dark);
+}
+
+body.en{
+direction:ltr;
+}
+
+body.dark-mode{
+background: var(--secondary-color);
+color: var(--text-light);
+}
+
+nav{
+    background: white;
+    padding: 15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    box-shadow: 0 4px 20px var(--shadow);
+    z-index:1000;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+[dir="ltr"] nav{
+    flex-direction: row-reverse;
+}
+
+body.dark-mode nav{
+    background: var(--dark-bg);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+nav .logo{
+    font-size:24px;
+    font-weight:bold;
+    color: var(--primary-color);
+    text-decoration:none;
+    transition: color 0.3s ease;
+}
+
+nav .logo:hover{
+    color: var(--accent-color);
+}
+
+nav .logo img{
+    max-width: 150px;
+    height: auto;
+    display: block;
+}
+
+nav .menu{
+    display:flex;
+}
+
+nav .menu a{
+    margin:0 15px;
+    text-decoration:none;
+    color: var(--text-dark);
+    font-size:18px;
+    position:relative;
+    padding:8px 12px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+body.dark-mode nav .menu a{
+    color: var(--text-light);
+}
+
+nav .menu a::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:3px;
+    bottom:0;
+    left:50%;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+nav .menu a:hover,
+nav .menu a.active{
+    color: var(--primary-color);
+    background: rgba(255, 107, 61, 0.1);
+    transform: translateY(-2px);
+}
+
+nav .menu a:hover::after,
+nav .menu a.active::after{
+    width:100%;
+    left:0;
+}
+
+nav .hamburger{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+    gap:5px;
+}
+
+nav .hamburger span{
+    width:25px;
+    height:3px;
+    background: var(--text-dark);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+body.dark-mode nav .hamburger span{
+    background: var(--text-light);
+}
+
+@media(max-width:600px){
+    nav .menu{
+        display:none;
+        position:absolute;
+        top:70px;
+        left:10px;
+        background: white;
+        flex-direction:column;
+        width:200px;
+        box-shadow: 0 4px 20px var(--shadow);
+        border-radius: 10px;
+        padding: 10px;
+        z-index:1002;
+    }
+    body.dark-mode nav .menu{
+        background: var(--dark-bg);
+    }
+    nav .menu a{
+        margin:10px 0;
+        padding: 12px;
+        border-radius: 8px;
+    }
+    nav .hamburger{
+        display:flex;
+    }
+    .controls{
+        top: 160px;
+        right: 10px;
+    }
+}
+
+nav .menu.open{
+    display:flex !important;
+} 
+
+[dir="ltr"] nav .menu{
+    left:auto;
+    right:10px;
+} 
+
+.controls{
+    position:fixed;
+    top:90px;
+    right:20px;
+    display:flex;
+    flex-direction: row-reverse;
+    gap:10px;
+    z-index:1001;
+}
+
+[dir="ltr"] .controls{
+    right:20px;
+    left:auto;
+    flex-direction: row;
+}
+
+[dir="rtl"] .controls{
+    right:20px;
+    left:auto;
+}
+
+.control-btn{
+    background: rgba(255,255,255,0.9);
+    border: 2px solid var(--primary-color);
+    padding:12px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.control-btn:hover{
+    background: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 107, 61, 0.4);
+}
+
+.container{
+padding:80px 20px;
+text-align:center;
+max-width: 1000px;
+margin: auto;
+}
+
+.container h2{
+    color: var(--primary-color);
+    font-size: 32px;
+    margin-bottom: 30px;
+    position: relative;
+    animation: fadeInUp 1s ease 0.5s both;
+}
+
+.container h2::after{
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    border-radius: 2px;
+}
+
+.container p{
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    animation: fadeInUp 1s ease 0.7s both;
+}
+
+.title{
+text-align:center;
+margin:40px;
+color: var(--primary-color);
+animation: slideInDown 1s ease;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+gap:25px;
+padding:40px;
+animation: fadeInUp 1s ease 0.9s both;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px var(--shadow);
+text-align:center;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+
+body.dark-mode .card{
+    background: var(--dark-bg);
+    color: var(--text-light);
+}
+
+.card:hover{
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px var(--shadow);
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+height:170px;
+object-fit:cover;
+transition: transform 0.3s ease;
+}
+
+.card img:hover{
+    transform: scale(1.05);
+}
+
+.zoom-btn {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+background: rgba(255,255,255,0.8);
+border: none;
+border-radius: 50%;
+width: 40px;
+height: 40px;
+font-size: 20px;
+cursor: pointer;
+opacity: 0;
+transition: opacity 0.3s;
+}
+
+.card:hover .zoom-btn {
+opacity: 1;
+}
+
+footer{
+background: var(--secondary-color);
+color: var(--text-light);
+padding:30px;
+text-align:center;
+margin-top:60px;
+border-top: 5px solid var(--primary-color);
+}
+
+body.dark-mode footer{
+    background: var(--dark-bg);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@keyframes slideInDown {
+    from { transform: translateY(-100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+    <a href="الصفحة الرئيسية .html" class="logo">
+        <img src="الصور/لوفينغ هومز.png" alt="لوفينغ هومز" width="60">
+    </a>
+    <div class="hamburger" aria-label="فتح القائمة">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <div class="menu">
+        <a href="الصفحة الرئيسية .html"><span class="ar"> الرئيسية</span><span class="en" style="display:none;">Home</span></a>
+        <a href="من نحن .html"><span class="ar"> من نحن</span><span class="en" style="display:none;">About Us</span></a>
+        <a href="صفحة المرافق .html"><span class="ar"> المرافق</span><span class="en" style="display:none;">Facilities</span></a>
+        <a href="الحزم.html"><span class="ar"> الحزم</span><span class="en" style="display:none;">Packages</span></a>
+        <a href="المنتجات .html"><span class="ar"> المنتجات</span><span class="en" style="display:none;">Products</span></a>
+        <a href="الحجز.html"><span class="ar"> الحجز</span><span class="en" style="display:none;">Booking</span></a>
+        <a href="اتصل بنا.html"><span class="ar"> اتصل بنا</span><span class="en" style="display:none;">Contact Us</span></a>
+        <a href="تقييم.html"><span class="ar"> التقييم</span><span class="en" style="display:none;">Reviews</span></a>
+    </div>
+</nav> 
+
+<div class="controls">
+    <button class="control-btn" id="zoom-in" title="تكبير / Zoom In">🔍+</button>
+    <button class="control-btn" id="zoom-out" title="تصغير / Zoom Out">🔍-</button>
+    <button class="control-btn" id="dark-mode-toggle" title="الوضع الداكن / Dark Mode">🌙</button>
+    <button class="control-btn" id="lang-toggle" title="تغيير اللغة / Change Language">EN</button>
+</div>
+
+<h1 class="title"><span class="ar">المرافق</span><span class="en" style="display:none;">Facilities</span></h1>
+
+<div class="grid">
+
+<div class="card">
+<img src="الصور/download (1).webp" alt="صورة توضح خدمة التوصيل للحيوانات الأليفة">
+<button class="zoom-btn" aria-label="تكبير الصورة">🔍</button>
+<h3><span class="ar">خدمة التوصيل</span><span class="en" style="display:none;">Delivery Service</span></h3>
+<p><span class="ar">نوفر خدمة النقل الآمن من وإلى المكان.</span><span class="en" style="display:none;">We provide safe transportation services to and from the location.</span></p>
+</div>
+
+<div class="card">
+<img src="الصور\download.webp" alt="صورة توضح غرف مجهزة بالكامل">
+<button class="zoom-btn" aria-label="تكبير الصورة">🔍</button>
+<h3><span class="ar">غرف مجهزة بالكامل</span><span class="en" style="display:none;">Fully Equipped Rooms</span></h3>
+<p><span class="ar">غرف مريحة مع تدفئة وتبريد وتلفزيون.</span><span class="en" style="display:none;">Comfortable rooms with heating, cooling, and television.</span></p>
+</div>
+
+<div class="card">
+<img src="الصور/713-xHgUimL._AC_SL1500_.jpg" alt="صورة توضح صالة حلاقة وتلميع">
+<button class="zoom-btn" aria-label="تكبير الصورة">🔍</button>
+<h3><span class="ar">صالة حلاقة وتلميع</span><span class="en" style="display:none;">Grooming Salon</span></h3>
+<p><span class="ar">تنظيف وتجميل الكلاب للحفاظ على صحتهم.</span><span class="en" style="display:none;">Cleaning and grooming dogs to maintain their health.</span></p>
+</div>
+
+<div class="card">
+<img src="الصور\OIP (1).webp" alt="صورة توضح مراقبة الحيوانات">
+<button class="zoom-btn" aria-label="تكبير الصورة">🔍</button>
+<h3><span class="ar">مراقبة الحيوانات</span><span class="en" style="display:none;">Animal Monitoring</span></h3>
+<p><span class="ar">كاميرات مراقبة مستمرة للاطمئنان على الحيوانات.</span><span class="en" style="display:none;">Continuous surveillance cameras to ensure the safety of animals.</span></p>
+</div>
+
+<div class="card">
+<img src="الصور\OIP.webp" alt="صورة توضح خدمات بيطرية">
+<button class="zoom-btn" aria-label="تكبير الصورة">🔍</button>
+<h3><span class="ar">خدمات بيطرية</span><span class="en" style="display:none;">Veterinary Services</span></h3>
+<p><span class="ar">رعاية طبية متوفرة على مدار 24 ساعة.</span><span class="en" style="display:none;">Medical care available 24 hours a day.</span></p>
+</div>
+
+<div class="card">
+<img src="الصور\download (2).webp" alt="صورة توضح مراعي خارجية آمنة">
+<button class="zoom-btn" aria-label="تكبير الصورة">🔍</button>
+<h3><span class="ar">مراعي خارجية آمنة</span><span class="en" style="display:none;">Safe Outdoor Playgrounds</span></h3>
+<p><span class="ar">مساحات واسعة وآمنة للعب الكلاب.</span><span class="en" style="display:none;">Spacious and safe areas for dogs to play.</span></p>
+</div>
+
+<div class="card">
+<img src="الصور\OIP (2).webp" alt="صورة توضح حظيرة لعب داخلية">
+<button class="zoom-btn" aria-label="تكبير الصورة">🔍</button>
+<h3><span class="ar">حظيرة لعب داخلية</span><span class="en" style="display:none;">Indoor Play Pen</span></h3>
+<p><span class="ar">مساحة لعب داخلية مناسبة لجميع الظروف.</span><span class="en" style="display:none;">Indoor play area suitable for all conditions.</span></p>
+</div>
+
+<div class="card">
+<img src="الصور\download (3).webp" alt="صورة توضح مساحة عشب خاصة">
+<button class="zoom-btn" aria-label="تكبير الصورة">🔍</button>
+<h3><span class="ar">مساحة عشب خاصة</span><span class="en" style="display:none;">Private Grass Area</span></h3>
+<p><span class="ar">مناطق عشبية للعب والتدريب.</span><span class="en" style="display:none;">Grass areas for play and training.</span></p>
+</div>
+
+<div class="card">
+<img src="الصور\download (4).webp" alt="صورة توضح التمشية في الغابات">
+<button class="zoom-btn" aria-label="تكبير الصورة">🔍</button>
+<h3><span class="ar">التمشية في الغابات</span><span class="en" style="display:none;">Forest Walks</span></h3>
+<p><span class="ar">جولات يومية في الطبيعة للكلاب.</span><span class="en" style="display:none;">Daily walks in nature for dogs.</span></p>
+</div>
+
+</div>
+
+<script>
+    document.querySelector('.hamburger').addEventListener('click', function(){
+        document.querySelector('nav .menu').classList.toggle('open');
+    });
+    
+    const links = document.querySelectorAll('nav .menu a');
+    links.forEach(link => {
+        if(link.getAttribute('href') === location.pathname.split('/').pop()){
+            link.classList.add('active');
+        }
+    });
+
+    // Dark mode toggle with localStorage
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    darkModeToggle.addEventListener('click', function(){
+        document.body.classList.toggle('dark-mode');
+        const icon = this.textContent === '🌙' ? '☀️' : '🌙';
+        this.textContent = icon;
+        localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    });
+
+    // Load dark mode preference
+    if(localStorage.getItem('darkMode') === 'true'){
+        document.body.classList.add('dark-mode');
+        document.getElementById('dark-mode-toggle').textContent = '☀️';
+    }
+
+    // Language toggle
+    const langToggle = document.getElementById('lang-toggle');
+    langToggle.addEventListener('click', function(){
+        const currentDir = document.documentElement.dir;
+        if(currentDir === 'rtl'){
+            document.documentElement.dir = 'ltr';
+            document.documentElement.lang = 'en';
+            this.textContent = 'AR';
+            localStorage.setItem('lang', 'en');
+            // Show English text
+            document.querySelectorAll('.ar').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.en').forEach(el => el.style.display = 'inline');
+        } else {
+            document.documentElement.dir = 'rtl';
+            document.documentElement.lang = 'ar';
+            this.textContent = 'EN';
+            localStorage.setItem('lang', 'ar');
+            // Show Arabic text
+            document.querySelectorAll('.ar').forEach(el => el.style.display = 'inline');
+            document.querySelectorAll('.en').forEach(el => el.style.display = 'none');
+        }
+    });
+
+    // Load language preference
+    const savedLang = localStorage.getItem('lang');
+    if(savedLang === 'en'){
+        document.documentElement.dir = 'ltr';
+        document.documentElement.lang = 'en';
+        document.getElementById('lang-toggle').textContent = 'AR';
+        document.querySelectorAll('.ar').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.en').forEach(el => el.style.display = 'inline');
+    }
+
+    // Zoom functionality with localStorage
+    const zoomInBtn = document.getElementById('zoom-in');
+    const zoomOutBtn = document.getElementById('zoom-out');
+    
+    zoomInBtn.addEventListener('click', function(){
+        let currentZoom = parseFloat(localStorage.getItem('zoomLevel')) || 1;
+        currentZoom += 0.1;
+        document.body.style.zoom = currentZoom;
+        localStorage.setItem('zoomLevel', currentZoom);
+    });
+    
+    zoomOutBtn.addEventListener('click', function(){
+        let currentZoom = parseFloat(localStorage.getItem('zoomLevel')) || 1;
+        currentZoom -= 0.1;
+        if(currentZoom < 0.5) currentZoom = 0.5;
+        document.body.style.zoom = currentZoom;
+        localStorage.setItem('zoomLevel', currentZoom);
+    });
+
+    // Smooth scrolling for navigation
+    document.querySelectorAll('nav .menu a').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if(href.startsWith('#') || href.includes('.html#')){
+                e.preventDefault();
+                const targetId = href.split('#')[1];
+                const target = document.getElementById(targetId) || document.querySelector(href);
+                if(target){
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe elements for animation
+    document.querySelectorAll('.title, .grid, .card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.8s ease';
+        observer.observe(el);
+    });
+
+    // Modal for image zoom
+    const zoomBtns = document.querySelectorAll('.zoom-btn');
+    const modal = document.getElementById('zoom-modal');
+    const modalImg = document.getElementById('zoomed-img');
+    const closeBtn = document.querySelector('.close');
+
+    zoomBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const img = this.previousElementSibling;
+            modalImg.src = img.src;
+            modal.style.display = 'block';
+        });
+    });
+
+    closeBtn.addEventListener('click', function() {
+        modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', function(event) {
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    });
+
+    // Add loading animation
+    window.addEventListener('load', function(){
+        document.body.style.opacity = '1';
+    });
+</script>
+
+<footer>
+<span class="ar">جميع الحقوق محفوظة - لوفينغ هومز © 2026</span><span class="en" style="display:none;">All rights reserved - Loving Homes © 2026</span>
+</footer>
+
+<div id="zoom-modal" class="modal">
+    <span class="close" aria-label="إغلاق النافذة">&times;</span>
+    <img class="modal-content" id="zoomed-img">
+</div>
+
+</body>
+</html>
